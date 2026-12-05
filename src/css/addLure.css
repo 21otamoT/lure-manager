@@ -1,0 +1,120 @@
+/* お手持ちのユーティリティCSSに無い分だけ */
+.lure-add h2 {
+  font-size: 18px;
+  margin-bottom: 0;
+}
+.lure-add .grow {
+  flex: 1;
+}
+.lure-add .lure-icon {
+  flex: none;
+  width: 96px;
+  height: 44px;
+}
+
+.lure-add .input {
+  width: 100%;
+  font: inherit;
+  color: #12384d;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(77, 181, 230, 0.45);
+  border-radius: 14px;
+  padding: 11px 12px;
+}
+
+.lure-add .form .field {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.lure-add .form legend,
+.lure-add .form label.text-sm {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+}
+.lure-add .error {
+  color: #c0392b;
+  min-height: 1em;
+}
+
+.lure-add .memo {
+  min-height: 84px;
+  resize: vertical;
+}
+.lure-add .input:focus-visible,
+.lure-add .chip input:focus-visible + span {
+  outline: 2px solid #0a74a6;
+  outline-offset: 2px;
+}
+
+.lure-add .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lure-add .chip {
+  position: relative;
+}
+.lure-add .chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lure-add .chip span {
+  display: inline-block;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(77, 181, 230, 0.45);
+  cursor: pointer;
+}
+.lure-add .chip input:checked + span {
+  background: linear-gradient(135deg, #9bddf7, #4db5e6);
+  border-color: transparent;
+  color: #0b2e42;
+  font-weight: 700;
+}
+
+.lure-add .empty {
+  text-align: center;
+  margin-top: 8px;
+}
+.lure-add .item-text {
+  flex: 1;
+  min-width: 0;
+}
+.lure-add .item-text b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lure-add .lure-del {
+  height: 34px;
+  padding: 0 16px;
+  box-shadow: none;
+}
+
+.lure-add .toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 20px);
+  padding: 11px 20px;
+  box-shadow: 0 8px 20px rgba(77, 181, 230, 0.35);
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  pointer-events: none;
+}
+.lure-add .toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lure-add .toast {
+    transition: none;
+  }
+}
