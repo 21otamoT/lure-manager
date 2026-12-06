@@ -22,10 +22,7 @@ select {
 }
 
 button {
-  transition:
-    filter 0.2s ease,
-    transform 0.15s ease,
-    box-shadow 0.2s ease;
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 button:hover:not(:disabled) {
@@ -54,15 +51,12 @@ textarea,
 select {
   width: 100%;
   color: #153b52;
-  background: rgba(255, 255, 255, 0.88);
+  background-color: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(91, 190, 224, 0.3);
   border-radius: 14px;
   padding: 11px 13px;
   font-size: 14px;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 input:focus,
@@ -202,8 +196,7 @@ textarea {
 
 /* ---------- background ---------- */
 .bg-sky {
-  background:
-    radial-gradient(
+  background: radial-gradient(
       ellipse at 90% 0%,
       rgba(255, 255, 255, 0.95),
       transparent 40%
@@ -263,8 +256,7 @@ textarea {
 }
 
 .shadow-soft {
-  box-shadow:
-    0 8px 28px rgba(46, 137, 175, 0.09),
+  box-shadow: 0 8px 28px rgba(46, 137, 175, 0.09),
     0 2px 6px rgba(46, 137, 175, 0.04);
 }
 
@@ -294,6 +286,11 @@ textarea {
 .filter-input:focus-visible {
   outline: 2px solid #36acd6;
   outline-offset: 2px;
+}
+
+/* ---------- image ---------- */
+.object-cover {
+  object-fit: cover;
 }
 
 /* ---------- responsive ---------- */

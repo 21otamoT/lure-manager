@@ -29,7 +29,7 @@ function LureImage({ image, name }: { image: string; name: string }) {
     <img
       src={image}
       alt={name}
-      className="w-full h-28 object-cover rounded-lg"
+      className="w-full h-28 object-cover rounded-xl"
     />
   );
 }

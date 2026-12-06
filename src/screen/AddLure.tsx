@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import Input from "../component/Input";
 import { addLure } from "../lib/lureStorage";
 import { FISH, TYPES } from "../constants/lureOptions";
+import ImageLeadingDialog from "../component/ImageLeadingDialog";
 
 type LureType = (typeof TYPES)[number];
 
@@ -45,6 +46,7 @@ export default function AddLure({ onAdd }: Props) {
   // 追加したルアー欄に表示用
   const [lures, setLures] = useState<Lure[]>([]);
   const [toast, setToast] = useState(false);
+  const [isScanDialogOpen, setScanDialogOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -107,6 +109,9 @@ export default function AddLure({ onAdd }: Props) {
               タックルボックスに入れるルアーの情報を登録します。
             </p>
           </div>
+          <Button onClick={() => setScanDialogOpen(true)}>
+            画像から読み取る
+          </Button>
           <Button
             onClick={() => {
               navigate(-1);
@@ -284,11 +289,32 @@ export default function AddLure({ onAdd }: Props) {
         )}
 
         <div
-          className={`toast bg-gradient-sky text-navy font-bold text-sm rounded-full${toast ? " on" : ""}`}
+          className={`toast bg-gradient-sky text-navy font-bold text-sm rounded-full${
+            toast ? " on" : ""
+          }`}
           role="status"
         >
           追加しました
         </div>
+        {isScanDialogOpen && (
+          <div onClick={() => setScanDialogOpen(false)}>
+            <ImageLeadingDialog
+              open={isScanDialogOpen}
+              onClose={() => setScanDialogOpen(false)}
+              onScan={async (file) => {
+                console.log("scan:::", file);
+                // ここにAPI呼び出しを入れる（今はダミー）
+                return {
+                  name: "カウントダウン CD7",
+                  maker: "ラパラ",
+                  type: "ミノー",
+                  weight: "7",
+                };
+              }}
+              onApply={(r) => setForm((f) => ({ ...f, ...r }))}
+            />
+          </div>
+        )}
       </main>
     </div>
   );
