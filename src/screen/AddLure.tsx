@@ -4,8 +4,15 @@ import Button from "../component/Button";
 import { useNavigate } from "react-router-dom";
 import Input from "../component/Input";
 import { addLure } from "../lib/lureStorage";
-import { FISH, TYPES } from "../constants/lureOptions";
+import {
+  FISH,
+  MAKERS,
+  TYPES,
+  getColorCandidates,
+} from "../constants/lureOptions";
 import ImageLeadingDialog from "../component/ImageLeadingDialog";
+import { readPackage } from "../lib/ocrService";
+import { parseProduct } from "../lib/productParser";
 
 type LureType = (typeof TYPES)[number];
 
@@ -97,6 +104,8 @@ export default function AddLure({ onAdd }: Props) {
     .filter(Boolean)
     .join(" ／ ");
 
+  const colorCandidates = getColorCandidates(form.maker);
+
   return (
     <div className="lure-add min-h-screen bg-sky font-sans text-ink">
       <main className="max-w-768 mx-auto px-5 py-6">
@@ -174,9 +183,15 @@ export default function AddLure({ onAdd }: Props) {
               type="text"
               placeholder="例: ラパラ"
               autoComplete="off"
+              list="lure-makers"
               value={form.maker}
               onChange={(e) => set("maker", e.target.value)}
             />
+            <datalist id="lure-makers">
+              {MAKERS.map((maker) => (
+                <option value={maker} key={maker} />
+              ))}
+            </datalist>
             <Input
               label="重さ (g)"
               type="number"
@@ -211,9 +226,15 @@ export default function AddLure({ onAdd }: Props) {
             type="text"
             placeholder="例: チャートバック"
             autoComplete="off"
+            list="lure-colors"
             value={form.colorName}
             onChange={(e) => set("colorName", e.target.value)}
           />
+          <datalist id="lure-colors">
+            {colorCandidates.map((color) => (
+              <option value={color} key={color} />
+            ))}
+          </datalist>
 
           <fieldset className="field">
             <legend className="text-sm font-bold">
@@ -303,12 +324,15 @@ export default function AddLure({ onAdd }: Props) {
               onClose={() => setScanDialogOpen(false)}
               onScan={async (file) => {
                 console.log("scan:::", file);
-                // ここにAPI呼び出しを入れる（今はダミー）
+                const ocr = await readPackage(file);
+                console.log("ocr:::", ocr);
+                const product = parseProduct(ocr.text);
+                console.log("product:::", product);
                 return {
-                  name: "カウントダウン CD7",
-                  maker: "ラパラ",
-                  type: "ミノー",
-                  weight: "7",
+                  name: product.name,
+                  maker: product.maker,
+                  weight: product.weight,
+                  colorName: product.colorName,
                 };
               }}
               onApply={(r) => setForm((f) => ({ ...f, ...r }))}

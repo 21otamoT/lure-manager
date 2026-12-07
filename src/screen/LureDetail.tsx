@@ -6,7 +6,12 @@ import { TYPE_IMAGE } from "../lib/lureImage";
 import ConfirmDialog from "../component/ConfirmDialog";
 import Input from "../component/Input";
 import type { Lure } from "./AddLure";
-import { FISH, TYPES } from "../constants/lureOptions";
+import {
+  FISH,
+  getColorCandidates,
+  MAKERS,
+  TYPES,
+} from "../constants/lureOptions";
 
 type FormState = Omit<Lure, "id">;
 
@@ -231,7 +236,13 @@ export default function LureDetail() {
               label="メーカー"
               value={form.maker}
               onChange={(e) => set("maker", e.target.value)}
+              list="detail-lure-makers"
             />
+            <datalist id="detail-lure-makers">
+              {MAKERS.map((maker) => (
+                <option value={maker} key={maker} />
+              ))}
+            </datalist>
 
             <Input
               label="重さ (g)"
@@ -268,7 +279,13 @@ export default function LureDetail() {
               label="カラー"
               value={form.colorName}
               onChange={(e) => set("colorName", e.target.value)}
+              list="detail-lure-colors"
             />
+            <datalist id="detail-lure-colors">
+              {getColorCandidates(form.maker).map((color) => (
+                <option value={color} key={color} />
+              ))}
+            </datalist>
 
             {/* ターゲット */}
             <fieldset className="field">
