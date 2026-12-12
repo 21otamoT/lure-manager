@@ -22,10 +22,7 @@ select {
 }
 
 button {
-  transition:
-    filter 0.2s ease,
-    transform 0.15s ease,
-    box-shadow 0.2s ease;
+  transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 button:hover:not(:disabled) {
@@ -59,10 +56,7 @@ select {
   border-radius: 14px;
   padding: 11px 13px;
   font-size: 14px;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s,
-    background 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 input:focus,
@@ -179,6 +173,12 @@ textarea {
   letter-spacing: 0.04em;
 }
 
+@media screen and (max-width: 480px) {
+  .text-sm {
+    font-size: 10px;
+  }
+}
+
 /* ---------- color ---------- */
 .text-ink {
   color: #153b52;
@@ -202,8 +202,7 @@ textarea {
 
 /* ---------- background ---------- */
 .bg-sky {
-  background:
-    radial-gradient(
+  background: radial-gradient(
       ellipse at 90% 0%,
       rgba(255, 255, 255, 0.95),
       transparent 40%
@@ -263,8 +262,7 @@ textarea {
 }
 
 .shadow-soft {
-  box-shadow:
-    0 8px 28px rgba(46, 137, 175, 0.09),
+  box-shadow: 0 8px 28px rgba(46, 137, 175, 0.09),
     0 2px 6px rgba(46, 137, 175, 0.04);
 }
 

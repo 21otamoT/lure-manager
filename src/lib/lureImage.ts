@@ -1,14 +1,14 @@
-import minnowImage from "../assets/img/minow.jpeg";
-import crankbaitImage from "../assets/img/crunkbait.jpeg";
-import vibrationImage from "../assets/img/vibration.jpeg";
-import topwaterImage from "../assets/img/pencilbait.jpeg";
-import wormImage from "../assets/img/warm.jpeg";
-import spinnerbaitImage from "../assets/img/spinerbait.jpeg";
-import buzzbaitImage from "../assets/img/bazbait.jpeg";
-import rubberJigImage from "../assets/img/raburjig.jpeg";
-import spoonImage from "../assets/img/spoon.jpeg";
-import metalJigImage from "../assets/img/metaljig.jpeg";
-import egiImage from "../assets/img/egi.jpeg";
+import minnowImage from "../resources/img/minow.jpeg";
+import crankbaitImage from "../resources/img/crunkbait.jpeg";
+import vibrationImage from "../resources/img/vibration.jpeg";
+import topwaterImage from "../resources/img/pencilbait.jpeg";
+import wormImage from "../resources/img/warm.jpeg";
+import spinnerbaitImage from "../resources/img/spinerbait.jpeg";
+import buzzbaitImage from "../resources/img/bazbait.jpeg";
+import rubberJigImage from "../resources/img/raburjig.jpeg";
+import spoonImage from "../resources/img/spoon.jpeg";
+import metalJigImage from "../resources/img/metaljig.jpeg";
+import egiImage from "../resources/img/egi.jpeg";
 
 export const TYPE_IMAGE: Record<string, string> = {
   ミノー: minnowImage,

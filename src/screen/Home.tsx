@@ -88,7 +88,7 @@ export default function Home() {
         <header>
           <div className="flex justify-between items-center">
             <div>
-              <h1 className="m-0 text-3xl font-medium tracking-wide">
+              <h1 className="m-0 text-3xl font-bold tracking-wide">
                 マイルアー
               </h1>
               <p className="m-0 mt-1 text-sm text-muted">
