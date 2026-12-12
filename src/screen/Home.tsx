@@ -4,8 +4,8 @@ import Button from "../component/Button";
 import { loadLures, saveLures } from "../lib/lureStorage";
 import Input from "../component/Input";
 import { TYPE_IMAGE } from "../lib/lureImage";
-import type { Lure } from "./AddLure";
 import ConfirmDialog from "../component/ConfirmDialog";
+import type { Lure } from "../types/lure";
 
 function LureIcon() {
   return (
@@ -29,7 +29,7 @@ function LureImage({ image, name }: { image: string; name: string }) {
     <img
       src={image}
       alt={name}
-      className="w-full h-28 object-cover rounded-lg"
+      className="w-full h-28 object-cover rounded-xl"
     />
   );
 }
@@ -165,7 +165,7 @@ export default function Home() {
                   className="p-3 rounded-2xl border border-white bg-white-55 backdrop-blur shadow-soft"
                   onClick={() => navigate(`/lure/${lure.id}`)}
                 >
-                  <div className="px-3 py-2 rounded-xl bg-white-75">
+                  <div className="rounded-xl bg-white-75">
                     {lure.type !== "その他" ? (
                       <LureImage
                         image={TYPE_IMAGE[lure.type]}

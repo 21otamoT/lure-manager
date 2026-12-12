@@ -4,20 +4,8 @@ import Button from "../component/Button";
 import { useNavigate } from "react-router-dom";
 import Input from "../component/Input";
 import { addLure } from "../lib/lureStorage";
-import { FISH, TYPES } from "../constants/lureOptions";
-
-type LureType = (typeof TYPES)[number];
-
-export type Lure = {
-  id: string;
-  name: string;
-  maker: string;
-  type: LureType | "";
-  weight: string;
-  colorName: string;
-  fish: string[];
-  memo: string;
-};
+import { CARD, FISH, TYPES } from "../constants/lureOptions";
+import type { Lure } from "../types/lure";
 
 type FormState = Omit<Lure, "id">;
 
@@ -29,10 +17,8 @@ const emptyForm: FormState = {
   colorName: "",
   fish: [],
   memo: "",
+  favorite: false,
 };
-
-const CARD =
-  "bg-white-75 border border-white rounded-2xl shadow-soft backdrop-blur";
 
 type Props = {
   /** 追加時に呼ばれます。API 保存などはここに差し込んでください。 */
@@ -43,7 +29,7 @@ export default function AddLure({ onAdd }: Props) {
   const [form, setForm] = useState<FormState>(emptyForm);
   const [error, setError] = useState("");
   // 追加したルアー欄に表示用
-  const [lures, setLures] = useState<Lure[]>([]);
+  // const [lures, setLures] = useState<Lure[]>([]);
   const [toast, setToast] = useState(false);
   const navigate = useNavigate();
 
@@ -84,7 +70,7 @@ export default function AddLure({ onAdd }: Props) {
       colorName: form.colorName.trim(),
       memo: form.memo.trim(),
     };
-    setLures((l) => [lure, ...l]);
+    // setLures((l) => [lure, ...l]);
     addLure(lure);
     onAdd?.(lure);
     reset();
@@ -110,7 +96,7 @@ export default function AddLure({ onAdd }: Props) {
           <Button
             onClick={() => {
               navigate(-1);
-              setLures([]);
+              // setLures([]);
             }}
           >
             ← 戻る
@@ -177,7 +163,7 @@ export default function AddLure({ onAdd }: Props) {
               type="number"
               inputMode="decimal"
               min="0"
-              placeholder="7"
+              placeholder=""
               value={form.weight}
               onChange={(e) => set("weight", e.target.value)}
             />
@@ -245,13 +231,13 @@ export default function AddLure({ onAdd }: Props) {
             </Button>
           </div>
         </form>
-        <h2 className="mt-6 text-navy">
+        {/* <h2 className="mt-6 text-navy">
           追加したルアー{" "}
           <span className="text-sm text-muted font-medium">
             {lures.length ? `${lures.length}件` : ""}
           </span>
-        </h2>
-        {lures.length === 0 ? (
+        </h2> */}
+        {/* {lures.length === 0 ? (
           <div className={`${CARD} p-3 text-sm text-muted empty`}>
             まだ登録がありません。上のフォームから最初の1個を追加しましょう。
           </div>
@@ -281,10 +267,12 @@ export default function AddLure({ onAdd }: Props) {
               </Button>
             </div>
           ))
-        )}
+        )} */}
 
         <div
-          className={`toast bg-gradient-sky text-navy font-bold text-sm rounded-full${toast ? " on" : ""}`}
+          className={`toast bg-gradient-sky text-navy font-bold text-sm rounded-full${
+            toast ? " on" : ""
+          }`}
           role="status"
         >
           追加しました

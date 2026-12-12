@@ -5,13 +5,10 @@ import { loadLures, saveLures } from "../lib/lureStorage";
 import { TYPE_IMAGE } from "../lib/lureImage";
 import ConfirmDialog from "../component/ConfirmDialog";
 import Input from "../component/Input";
-import type { Lure } from "./AddLure";
-import { FISH, TYPES } from "../constants/lureOptions";
+import { CARD, FISH, TYPES } from "../constants/lureOptions";
+import type { Lure } from "../types/lure";
 
 type FormState = Omit<Lure, "id">;
-
-const CARD =
-  "bg-white-75 border border-white rounded-2xl shadow-soft backdrop-blur";
 
 function LureIcon() {
   return (
@@ -66,6 +63,7 @@ export default function LureDetail() {
     colorName: "",
     fish: [],
     memo: "",
+    favorite: false,
   });
 
   const lure = lures.find((l) => l.id === id);
@@ -82,6 +80,7 @@ export default function LureDetail() {
       colorName: lure.colorName,
       fish: [...lure.fish],
       memo: lure.memo,
+      favorite: lure.favorite,
     });
 
     setError("");
@@ -207,8 +206,7 @@ export default function LureDetail() {
               <img
                 src={image}
                 alt={lure.name}
-                className="w-full object-cover rounded-xl"
-                style={{ height: 200 }}
+                className="w-full object-cover rounded-xl h-200"
               />
             ) : (
               <LureIcon />

@@ -103,6 +103,18 @@ textarea {
 .h-11 {
   height: 44px;
 }
+.h-200 {
+  height: 400px;
+}
+
+@media (max-width: 480px) {
+  .max-w-768 {
+    width: 100%;
+  }
+  .h-200 {
+    height: 200px;
+  }
+}
 
 /* ---------- spacing ---------- */
 .m-0 {
@@ -176,6 +188,9 @@ textarea {
 @media screen and (max-width: 480px) {
   .text-sm {
     font-size: 10px;
+  }
+  .text-3xl {
+    font-size: 25px;
   }
 }
 
@@ -292,15 +307,4 @@ textarea {
 .filter-input:focus-visible {
   outline: 2px solid #36acd6;
   outline-offset: 2px;
-}
-
-/* ---------- responsive ---------- */
-@media (max-width: 480px) {
-  .text-3xl {
-    font-size: 25px;
-  }
-
-  .max-w-768 {
-    width: 100%;
-  }
 }

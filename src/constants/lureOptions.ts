@@ -22,3 +22,6 @@ export const FISH = [
   "ヒラメ",
   "アジ・メバル",
 ] as const;
+
+export const CARD =
+  "bg-white-75 border border-white rounded-2xl shadow-soft backdrop-blur";

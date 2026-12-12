@@ -1,4 +1,4 @@
-import type { Lure } from "../screen/AddLure";
+import type { Lure } from "../types/lure";
 
 const STORAGE_KEY = "lures";
 
