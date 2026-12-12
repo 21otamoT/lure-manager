@@ -135,23 +135,22 @@ export default function Home() {
                   : `${lures.length}個`}
               </p>
             </div>
-            <HamburgerMenu
-              items={[
-                {
-                  label: "ルアーを追加",
-                  onClick: () => navigate("/add"),
-                },
-                {
-                  label: "バックアップ",
-                  disabled: lures.length === 0,
-                  onClick: () => onBackup(),
-                },
-                {
-                  label: "復元",
-                  onClick: () => fileRef.current?.click(),
-                },
-              ]}
-            />
+            <div className="flex gap-3 items-center">
+              <Button onClick={() => navigate("/add")}>+ 追加</Button>
+              <HamburgerMenu
+                items={[
+                  {
+                    label: "バックアップ",
+                    disabled: lures.length === 0,
+                    onClick: () => onBackup(),
+                  },
+                  {
+                    label: "復元",
+                    onClick: () => fileRef.current?.click(),
+                  },
+                ]}
+              />
+            </div>
           </div>
         </header>
         {backupMessage && (
