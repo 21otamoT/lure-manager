@@ -337,7 +337,7 @@ textarea {
   position: relative;
 }
 
-.hamburger-btn {
+/* .hamburger-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -374,6 +374,54 @@ textarea {
   transform: rotate(-45deg);
   translate: 0 -7px;
   transition: transform 0.2s ease, translate 0.2s ease;
+} */
+
+.hamburger-btn {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hamburger-btn span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  margin-left: -9px;
+  border-radius: 2px;
+  background: #39acee;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* 3本の位置(中央を基準に整数pxで固定) */
+.hamburger-btn span:nth-child(1) {
+  margin-top: -8px;
+}
+.hamburger-btn span:nth-child(2) {
+  margin-top: -1px;
+}
+.hamburger-btn span:nth-child(3) {
+  margin-top: 6px;
+}
+
+/* 開いたとき(×印) */
+.hamburger-btn-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger-btn-open span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+.hamburger-btn-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .hamburger-menu {
