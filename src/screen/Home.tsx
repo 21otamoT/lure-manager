@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../component/Button";
 import { loadLures, saveLures } from "../lib/lureStorage";
@@ -6,6 +6,8 @@ import Input from "../component/Input";
 import { TYPE_IMAGE } from "../lib/lureImage";
 import ConfirmDialog from "../component/ConfirmDialog";
 import type { Lure } from "../types/lure";
+import { downloadBackup, mergeLures, readBackup } from "../lib/lureBackup";
+import HamburgerMenu from "../component/HamburgerMenu";
 
 function LureIcon() {
   return (
@@ -43,6 +45,10 @@ export default function Home() {
   const [typeFilter, setTypeFilter] = useState("");
   const [makerFilter, setMakerFilter] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<Lure | null>(null);
+  // ルアーバックアップ用
+  const [pendingImport, setPendingImport] = useState<Lure[] | null>(null);
+  const [backupMessage, setBackupMessage] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
   const remove = (id: string) => {
@@ -82,6 +88,38 @@ export default function Home() {
     setMakerFilter("");
   };
 
+  //ファイル読み込み
+  const onPickFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // 同じファイルを再選択できるように
+    if (!file) return;
+    try {
+      setPendingImport(await readBackup(file));
+      setBackupMessage("");
+    } catch (err) {
+      setBackupMessage(
+        err instanceof Error ? err.message : "読み込みに失敗しました。",
+      );
+    }
+  };
+
+  //復元
+  const applyImport = () => {
+    if (!pendingImport) return;
+    const next = mergeLures(lures, pendingImport);
+    setLures(next);
+    saveLures(next);
+    setPendingImport(null);
+    setBackupMessage(`${pendingImport.length}件を復元しました。`);
+  };
+
+  const onBackup = () => {
+    downloadBackup(lures);
+    setBackupMessage(
+      "バックアップを保存しました。端末が壊れたときに備えて、Googleドライブなどにも保存しておいてください。",
+    );
+  };
+
   return (
     <div className="min-h-screen bg-sky font-sans text-ink">
       <section className="max-w-768 mx-auto px-5 py-6">
@@ -97,9 +135,36 @@ export default function Home() {
                   : `${lures.length}個`}
               </p>
             </div>
-            <Button onClick={() => navigate("/add")}>＋ 追加</Button>
+            <HamburgerMenu
+              items={[
+                {
+                  label: "ルアーを追加",
+                  onClick: () => navigate("/add"),
+                },
+                {
+                  label: "バックアップ",
+                  disabled: lures.length === 0,
+                  onClick: () => onBackup(),
+                },
+                {
+                  label: "復元",
+                  onClick: () => fileRef.current?.click(),
+                },
+              ]}
+            />
           </div>
         </header>
+        {backupMessage && (
+          <div
+            className="bg-white-75 border border-white rounded-2xl shadow-soft backdrop-blur p-3 mt-3 flex justify-between items-center gap-3"
+            role="status"
+          >
+            <p className="m-0 text-sm basis-70">{backupMessage}</p>
+            <Button onClick={() => setBackupMessage("")} className="basis-30">
+              閉じる
+            </Button>
+          </div>
+        )}
 
         {/* 絞り込み */}
         {lures.length > 0 && (
@@ -200,6 +265,29 @@ export default function Home() {
             </div>
           )}
         </main>
+        {/* バックアップ */}
+        <section className="mt-6">
+          <div className="flex gap-3">
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              style={{ display: "none" }}
+              onChange={onPickFile}
+            />
+          </div>
+        </section>
+        {pendingImport && (
+          <ConfirmDialog
+            modal
+            title={`${pendingImport.length}件のルアーを復元しますか？`}
+            description="同じIDのルアーは上書きされ、新しいものは追加されます。既存のデータは削除されません。"
+            confirmLabel="復元する"
+            onConfirm={applyImport}
+            onCancel={() => setPendingImport(null)}
+          />
+        )}
+
         {deleteTarget && (
           <ConfirmDialog
             modal

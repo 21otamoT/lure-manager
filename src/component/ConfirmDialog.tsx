@@ -31,9 +31,9 @@ export default function ConfirmDialog({
       aria-label={title}
       onClick={(e) => e.stopPropagation()}
     >
-      <p className="m-0 text-sm font-bold">{title}</p>
-      <p className="m-0 mt-1 text-xs text-muted">{description}</p>
-      <div className="flex gap-3 mt-3">
+      <p className="m-0 text-sm font-bold text-center">{title}</p>
+      <p className="m-0 mt-1 text-xs text-muted text-center">{description}</p>
+      <div className="flex justify-around gap-3 mt-3">
         <Button onClick={onCancel}>{cancelLabel}</Button>
         <Button variant="danger" onClick={onConfirm}>
           {confirmLabel}
