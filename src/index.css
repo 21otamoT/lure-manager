@@ -112,6 +112,9 @@ textarea {
 .h-11 {
   height: 44px;
 }
+.h-185 {
+  height: 185px;
+}
 .h-200 {
   height: 400px;
 }
@@ -336,45 +339,6 @@ textarea {
 .hamburger {
   position: relative;
 }
-
-/* .hamburger-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.hamburger-btn span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: #39acee;
-}
-
-.hamburger-btn-open span:nth-child(1) {
-  transform: rotate(45deg);
-  translate: 0 7px;
-  transition: transform 0.2s ease, translate 0.2s ease;
-}
-
-.hamburger-btn-open span:nth-child(2) {
-  opacity: 0;
-  translate: -100%;
-  transition: opacity 0.3s ease, translate 0.3s ease;
-}
-
-.hamburger-btn-open span:nth-child(3) {
-  transform: rotate(-45deg);
-  translate: 0 -7px;
-  transition: transform 0.2s ease, translate 0.2s ease;
-} */
 
 .hamburger-btn {
   position: relative;

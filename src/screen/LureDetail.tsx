@@ -246,17 +246,18 @@ export default function LureDetail() {
 
               <div className="chips">
                 {TYPES.map((t) => (
-                  <label className="chip" key={t}>
+                  <label className="flex items-center mt-2" key={t}>
+                    <span className="rounded-full text-sm font-medium basis-70">
+                      {t}
+                    </span>
                     <input
                       type="radio"
                       name="type"
                       value={t}
                       checked={form.type === t}
                       onChange={() => set("type", t)}
+                      className="basis-30"
                     />
-                    <span className="rounded-full text-sm font-medium">
-                      {t}
-                    </span>
                   </label>
                 ))}
               </div>
@@ -276,15 +277,16 @@ export default function LureDetail() {
 
               <div className="chips">
                 {FISH.map((f) => (
-                  <label className="chip" key={f}>
+                  <label className="flex items-center mt-2" key={f}>
+                    <span className="rounded-full text-sm font-medium basis-70">
+                      {f}
+                    </span>
                     <input
                       type="checkbox"
                       checked={form.fish.includes(f)}
                       onChange={() => toggleFish(f)}
+                      className="basis-30"
                     />
-                    <span className="rounded-full text-sm font-medium">
-                      {f}
-                    </span>
                   </label>
                 ))}
               </div>

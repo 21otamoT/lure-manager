@@ -13,7 +13,7 @@ function LureIcon() {
   return (
     <svg
       viewBox="0 0 120 48"
-      className="w-full h-11"
+      className="w-full h-185"
       role="img"
       aria-label="ルアー"
     >
@@ -31,7 +31,7 @@ function LureImage({ image, name }: { image: string; name: string }) {
     <img
       src={image}
       alt={name}
-      className="w-full h-28 object-cover rounded-xl"
+      className="w-full h-185 object-cover rounded-xl"
     />
   );
 }
