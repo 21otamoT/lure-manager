@@ -1,4 +1,10 @@
-import { useEffect, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import "../css/addLure.css";
 import Button from "../component/Button";
 import { useNavigate } from "react-router-dom";
@@ -6,6 +12,7 @@ import Input from "../component/Input";
 import { addLure } from "../lib/lureStorage";
 import { CARD, FISH, TYPES } from "../constants/lureOptions";
 import type { Lure } from "../types/lure";
+import { scanLurePackage, wakeUpServer } from "../lib/lureScan";
 
 type FormState = Omit<Lure, "id">;
 
@@ -31,7 +38,15 @@ export default function AddLure({ onAdd }: Props) {
   // 追加したルアー欄に表示用
   // const [lures, setLures] = useState<Lure[]>([]);
   const [toast, setToast] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [scanMessage, setScanMessage] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+
+  // 画面を開いたらサーバーを先に起こしておく
+  useEffect(() => {
+    wakeUpServer();
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -81,6 +96,37 @@ export default function AddLure({ onAdd }: Props) {
     .filter(Boolean)
     .join(" ／ ");
 
+  const onPickImage = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // 同じ写真を再選択できるように
+    if (!file) return;
+
+    setScanning(true);
+    setScanMessage("");
+    try {
+      const r = await scanLurePackage(file);
+      // 入力済みの欄は上書きせず、空欄だけ埋める
+      setForm((f) => ({
+        ...f,
+        name: f.name || r.name,
+        maker: f.maker || r.maker,
+        colorName: f.colorName || r.colorName,
+        weight: f.weight || r.weight,
+        type: f.type || r.type,
+      }));
+      setError(""); // 名前未入力のエラー表示が残っていれば消す
+      setScanMessage(
+        "読み取りました。内容を確認して、違うところは直してください。",
+      );
+    } catch (err) {
+      setScanMessage(
+        err instanceof Error ? err.message : "読み取りに失敗しました。",
+      );
+    } finally {
+      setScanning(false);
+    }
+  };
+
   return (
     <div className="lure-add min-h-screen bg-sky font-sans text-ink">
       <main className="max-w-768 mx-auto px-5 py-6">
@@ -101,6 +147,30 @@ export default function AddLure({ onAdd }: Props) {
           >
             ← 戻る
           </Button>
+        </div>
+
+        <div className="mt-6">
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={onPickImage}
+          />
+          <Button
+            className="w-full"
+            disabled={scanning}
+            onClick={() => fileRef.current?.click()}
+          >
+            {scanning
+              ? "読み取り中…（初回は少し時間がかかります）"
+              : "📷 パッケージから読み取る"}
+          </Button>
+          {scanMessage && (
+            <p className="m-0 mt-2 text-xs text-muted" role="status">
+              {scanMessage}
+            </p>
+          )}
         </div>
 
         <div
