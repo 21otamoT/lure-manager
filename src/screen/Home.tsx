@@ -226,11 +226,13 @@ export default function Home() {
               {filtered.map((lure) => (
                 <div
                   key={lure.id}
-                  className="p-3 rounded-2xl border border-white bg-white-55 backdrop-blur shadow-soft"
+                  className="lure-card p-3 rounded-2xl border border-white bg-white-55 backdrop-blur shadow-soft"
                   onClick={() => navigate(`/lure/${lure.id}`)}
                 >
-                  <div className="rounded-xl bg-white-75">
-                    {lure.type !== "その他" ? (
+                  <div className="lure-card-thumb rounded-xl bg-white-75">
+                    {lure.type &&
+                    lure.type !== "その他" &&
+                    TYPE_IMAGE[lure.type] ? (
                       <LureImage
                         image={TYPE_IMAGE[lure.type]}
                         name={lure.name}
@@ -239,17 +241,19 @@ export default function Home() {
                       <LureIcon />
                     )}
                   </div>
-                  <p className="m-0 mt-3 text-sm font-bold">{lure.name}</p>
-                  <p className="m-0 text-xs text-muted">
+                  <p className="lure-card-name m-0 mt-3 text-sm font-bold">
+                    {lure.name}
+                  </p>
+                  <p className="lure-card-sub m-0 text-xs text-muted">
                     {[lure.type, lure.colorName].filter(Boolean).join(" ／ ") ||
                       "—"}
                   </p>
-                  <div className="flex justify-between items-center">
-                    <p className="m-0 mt-2 text-xs font-bold text-accent">
+                  {/* mt-auto で常にカード下端に揃える */}
+                  <div className="flex justify-between items-center mt-auto pt-2">
+                    <p className="m-0 text-xs font-bold text-accent">
                       {lure.weight ? `${lure.weight}g` : ""}
                     </p>
                     <Button
-                      className="mt-3"
                       variant="danger"
                       onClick={(e) => {
                         e.stopPropagation();
