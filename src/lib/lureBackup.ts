@@ -1,3 +1,4 @@
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { FISH, TYPES } from "../constants/lureOptions";
 import type { Lure } from "../types/lure";
 
@@ -8,23 +9,43 @@ type BackupFile = {
   lures: Lure[];
 };
 
-/** 現在のルアーをJSONファイルとしてダウンロード */
-export function downloadBackup(lures: Lure[]) {
+type FileSaverPlugin = {
+  saveText(options: {
+    fileName: string;
+    content: string;
+    mimeType: string;
+  }): Promise<{ saved: boolean }>;
+};
+
+const FileSaver = registerPlugin<FileSaverPlugin>("FileSaver");
+
+/** 現在のルアーをJSONファイルとして保存。キャンセル時は false を返す */
+export async function downloadBackup(lures: Lure[]): Promise<boolean> {
   const data: BackupFile = {
     app: "lure-box",
     version: 1,
     exportedAt: new Date().toISOString(),
     lures,
   };
-  const blob = new Blob([JSON.stringify(data, null, 2)], {
-    type: "application/json",
-  });
+  const content = JSON.stringify(data, null, 2);
+  const mimeType = "application/json";
+  // ファイル名に使えない「:」などを置き換える
+  const fileName = `lure-backup-${data.exportedAt.replace(/[:.]/g, "-")}.json`;
+
+  // Android の WebView は blob: URL のダウンロードに対応していない
+  if (Capacitor.getPlatform() === "android") {
+    const { saved } = await FileSaver.saveText({ fileName, content, mimeType });
+    return saved;
+  }
+
+  const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `lure-backup-${new Date().toISOString()}.json`;
+  a.download = fileName;
   a.click();
   URL.revokeObjectURL(url);
+  return true;
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v : "");

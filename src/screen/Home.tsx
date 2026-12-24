@@ -113,8 +113,14 @@ export default function Home() {
     setBackupMessage(`${pendingImport.length}件を復元しました。`);
   };
 
-  const onBackup = () => {
-    downloadBackup(lures);
+  const onBackup = async () => {
+    setBackupMessage("");
+    try {
+      if (!(await downloadBackup(lures))) return; // キャンセル
+    } catch {
+      setBackupMessage("バックアップの保存に失敗しました。");
+      return;
+    }
     setBackupMessage(
       "バックアップを保存しました。端末が壊れたときに備えて、Googleドライブなどにも保存しておいてください。",
     );
